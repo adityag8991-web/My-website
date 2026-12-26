@@ -1,0 +1,634 @@
+<!-- ... existing code ... -->
+    <!-- Hidden File Input for Logo Upload -->
+    <input type="file" id="logoUploadInput" accept="image/*" class="hidden">
+
+    <!-- Public Visitor Nickname Modal -->
+    <div id="visitorModal" class="hidden absolute inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-3xl border border-gray-200 dark:border-zinc-800 p-5 shadow-2xl space-y-4 animate-slide-up">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <img src="619.jpg" alt="ADITYA G." onerror="this.onerror=null; this.src=DEFAULT_AVATAR;" class="user-logo-img w-10 h-10 rounded-full object-cover object-top border border-pink-500">
+                    <div>
+                        <h3 class="text-sm font-extrabold">Public Study Pass</h3>
+                        <p class="text-[10px] text-gray-500 dark:text-zinc-400">Set your nickname for Q&amp;A, Reels &amp; Chat</p>
+                    </div>
+                </div>
+                <button onclick="closeVisitorModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="visitorForm" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-zinc-300">Your Nickname / Name</label>
+                    <input type="text" id="visitorNameInput" maxlength="24" required placeholder="e.g., Aarav Sharma" class="w-full bg-gray-100 dark:bg-black border border-gray-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-pink-500">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold mb-1 text-gray-600 dark:text-zinc-300">Choose Avatar Badge</label>
+                    <div id="avatarEmojiChoices" class="flex gap-2"></div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-red-500 to-amber-500 text-white text-xs font-extrabold shadow-lg hover:opacity-95 transition">
+                    Save Public Profile
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Study Reel Modal -->
+    <div id="addReelModal" class="hidden absolute inset-0 z-[85] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-3xl border border-gray-200 dark:border-zinc-800 p-5 shadow-2xl space-y-3 animate-slide-up">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold flex items-center gap-2"><i class="fa-solid fa-clapperboard text-pink-500"></i> Share Study Reel</h3>
+                <button onclick="closeAddReelModal()" class="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-zinc-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="addReelForm" class="space-y-2.5">
+                <div class="flex gap-2">
+                    <select id="reelSubjectInput" class="bg-gray-100 dark:bg-black border border-gray-300 dark:border-zinc-700 rounded-xl px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        <option value="Physics">Physics</option>
+                        <option value="Maths">Maths</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Coding">Coding</option>
+                        <option value="History">History</option>
+                        <option value="English">English</option>
+                        <option value="GK">GK</option>
+                    </select>
+                    <input type="text" id="reelFormulaInput" required placeholder="Formula / Key (e.g., E = mc²)" class="flex-1 bg-gray-100 dark:bg-black border border-gray-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-pink-500">
+                </div>
+                <input type="text" id="reelTitleInput" required placeholder="Reel Title (e.g., Einstein Mass-Energy)" class="w-full bg-gray-100 dark:bg-black border border-gray-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <textarea id="reelTipInput" rows="2" required placeholder="Short study tip or explanation..." class="w-full bg-gray-100 dark:bg-black border border-gray-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+                <input type="url" id="reelLinkInput" placeholder="Optional video/notes link (https://...)" class="w-full bg-gray-100 dark:bg-black border border-gray-300 dark:border-zinc-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-pink-500">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-extrabold hover:opacity-95 transition">
+                    Publish to Public Reels
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+<!-- ... existing code ... -->
+                <div>
+                    <h1 class="text-lg font-black tracking-tight leading-none bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 bg-clip-text text-transparent">ADITYA G.</h1>
+                    <button onclick="openVisitorModal()" class="text-[10px] text-gray-500 dark:text-zinc-400 font-medium flex items-center gap-1 hover:text-pink-500 transition mt-0.5">
+                        <span id="headerVisitorBadge"></span>
+                        <span id="headerVisitorName" class="font-bold text-gray-700 dark:text-zinc-200">Guest Learner</span>
+                        <i class="fa-solid fa-pen text-[8px] opacity-70"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+                <!-- Sync Status Pill -->
+                <span id="syncStatusPill" title="Shared Cloud Status" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-500 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live
+                </span>
+                <!-- Theme Toggle -->
+<!-- ... existing code ... -->
+            <!-- TAB 2: STUDY REELS -->
+            <section id="tab-reels" class="tab-content hidden h-full relative bg-black">
+                <!-- Top Add Reel Action Pill -->
+                <div class="absolute top-3 right-3 z-20">
+                    <button onclick="openAddReelModal()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-lg transition">
+                        <i class="fa-solid fa-plus text-pink-400"></i> Share Reel
+                    </button>
+                </div>
+                <div id="reelsContainer" class="reels-container no-scrollbar"></div>
+                <!-- Floating Prev/Next Controls for Desktop/Easy Tap -->
+<!-- ... existing code ... -->
+                <!-- Chat Mode Switcher: Public Lounge vs Direct Threads -->
+                <div id="chatModeBar" class="px-4 pt-3 pb-2 border-b border-gray-100 dark:border-zinc-900 flex items-center gap-2 shrink-0">
+                    <button onclick="setChatMode('lounge')" id="chatMode-lounge" class="flex-1 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-users"></i> Public Lounge
+                    </button>
+                    <button onclick="setChatMode('direct')" id="chatMode-direct" class="flex-1 py-2 rounded-xl text-xs font-bold bg-gray-100 dark:bg-zinc-900 text-gray-600 dark:text-zinc-300 transition flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-paper-plane"></i> Direct Chats
+                    </button>
+                </div>
+
+                <!-- Public Study Lounge View -->
+                <div id="publicLoungeView" class="flex-1 flex flex-col overflow-hidden">
+                    <div class="px-4 py-2 bg-pink-500/10 dark:bg-pink-500/15 border-b border-pink-500/20 flex items-center justify-between text-[11px] shrink-0">
+                        <span class="font-bold text-pink-600 dark:text-pink-400"><i class="fa-solid fa-earth-asia mr-1"></i> Open Public Study Room</span>
+                        <span class="text-gray-500 dark:text-zinc-400">All visitors can chat</span>
+                    </div>
+                    <div id="loungeMessagesContainer" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3"></div>
+                    <form id="loungeForm" class="p-3 border-t border-gray-200 dark:border-zinc-800 flex items-center gap-2 shrink-0 bg-white dark:bg-black">
+                        <input type="text" id="loungeInput" placeholder="Public lounge mein message likhein..." autocomplete="off" class="flex-1 bg-gray-100 dark:bg-zinc-900 rounded-full px-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-pink-500">
+                        <button type="submit" class="w-9 h-9 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white flex items-center justify-center hover:opacity-95 transition shrink-0">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Direct Contact List -->
+                <div id="chatThreadsView" class="hidden h-full overflow-y-auto no-scrollbar p-4 pb-20 space-y-3">
+<!-- ... existing code ... -->
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h2 id="profileDisplayName" class="font-extrabold text-base">ADITYA G.</h2>
+                        <i class="fa-solid fa-circle-check text-blue-500 text-xs"></i>
+                        <span id="profileVisitorTag" class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/15 text-pink-500"></span>
+                    </div>
+                    <p id="profileBioText" class="text-xs text-gray-600 dark:text-zinc-300 mt-1 whitespace-pre-line leading-relaxed"></p>
+                </div>
+
+                <div class="flex gap-2">
+                    <button onclick="openVisitorModal()" class="flex-1 bg-pink-500/15 text-pink-600 dark:text-pink-400 py-2 rounded-xl text-xs font-bold hover:bg-pink-500/25 transition">
+                        Switch Nickname
+                    </button>
+                    <button onclick="toggleEditBio()" class="flex-1 bg-gray-100 dark:bg-zinc-900 py-2 rounded-xl text-xs font-bold hover:bg-gray-200 dark:hover:bg-zinc-800 transition">
+                        Edit Bio
+                    </button>
+                    <button onclick="document.getElementById('logoUploadInput').click()" class="flex-1 bg-blue-500 text-white py-2 rounded-xl text-xs font-bold hover:bg-blue-600 transition">
+                        Change Logo
+                    </button>
+                </div>
+<!-- ... existing code ... -->
+    <script>
+        // Clean Inline SVG Fallback Avatar (No broken external URLs)
+        const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+                <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>
+                <rect width="120" height="120" rx="60" fill="url(#g)"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="800">AG</text>
+            </svg>`
+        );
+
+        const VISITOR_EMOJIS = ['🎓', '🚀', '🧠', '⚡', '📘', '🌟'];
+        const GEMINI_API_KEY = ""; // Runtime provides key automatically when empty
+        const GEMINI_MODEL = "gemini-3-flash-preview";
+// ... existing code ...
+        // ================= DATA: CHAT CONTACTS (5) & PUBLIC LOUNGE =================
+        const defaultLoungeMessages = [
+            { id: 'l1', senderName: 'ADITYA G.', avatar: '🎓', text: 'Welcome to ADITYA G. Public Study Lounge! Apne doubts, notes aur tips yahan share karein.', time: 'Just now' },
+            { id: 'l2', senderName: 'Priya Verma', avatar: '🧠', text: 'Aaj Science Q&A Hub mein Photosynthesis ka Deep answer padha, bahut clear hai!', time: '2m ago' }
+        ];
+
+        const defaultThreads = [
+// ... existing code ...
+        // ================= STATE & STORAGE =================
+        let visitorProfile = loadStorage('aditya_visitor_v1', { name: 'ADITYA G.', avatar: '🎓' });
+        let loungeMessages = loadStorage('aditya_lounge_v1', defaultLoungeMessages);
+        let qaData = loadStorage('aditya_qa_v2', defaultQA);
+        let chatThreads = loadStorage('aditya_chats_v2', defaultThreads);
+        let userBio = loadStorage('aditya_bio_v2', '📚 Student & Creator | Lucknow, UP\n⚡ Daily Study Reels, Notes & Tricks\n💬 DM for doubts & study groups!');
+        let activeThreadId = null;
+        let activeCommentPostId = null;
+        let activeProfileSubTab = 'posts';
+        let activeChatMode = 'lounge';
+        let storyTimer = null;
+        let liveGeneratingIds = {};
+
+        function loadStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+        function saveStorage(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+
+        // ================= VISITOR PROFILE / ONBOARDING =================
+        function renderVisitorIdentity() {
+            document.getElementById('headerVisitorBadge').textContent = visitorProfile.avatar;
+            document.getElementById('headerVisitorName').textContent = visitorProfile.name;
+            document.getElementById('profileVisitorTag').textContent = `${visitorProfile.avatar} ${visitorProfile.name}`;
+        }
+
+        function openVisitorModal() {
+            document.getElementById('visitorNameInput').value = visitorProfile.name;
+            const choices = document.getElementById('avatarEmojiChoices');
+            choices.innerHTML = VISITOR_EMOJIS.map(em => `
+                <button type="button" onclick="selectVisitorEmoji('${em}')" class="visitor-emoji-btn w-9 h-9 rounded-xl text-base flex items-center justify-center border transition ${
+                    visitorProfile.avatar === em ? 'bg-pink-500/20 border-pink-500 scale-105' : 'bg-gray-100 dark:bg-zinc-800 border-transparent'
+                }">${em}</button>
+            `).join('');
+            document.getElementById('visitorModal').classList.remove('hidden');
+        }
+
+        function selectVisitorEmoji(em) {
+            visitorProfile.avatar = em;
+            openVisitorModal();
+        }
+
+        function closeVisitorModal() {
+            document.getElementById('visitorModal').classList.add('hidden');
+        }
+
+        document.getElementById('visitorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const cleanName = document.getElementById('visitorNameInput').value.trim();
+            if (!cleanName) return;
+            visitorProfile.name = cleanName;
+            saveStorage('aditya_visitor_v1', visitorProfile);
+            renderVisitorIdentity();
+            closeVisitorModal();
+            showToast(`Welcome ${visitorProfile.avatar} ${visitorProfile.name}!`);
+        });
+// ... existing code ...
+        // ================= REELS =================
+        function openAddReelModal() {
+            document.getElementById('addReelModal').classList.remove('hidden');
+        }
+
+        function closeAddReelModal() {
+            document.getElementById('addReelModal').classList.add('hidden');
+        }
+
+        document.getElementById('addReelForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const subject = document.getElementById('reelSubjectInput').value;
+            const mainText = document.getElementById('reelFormulaInput').value.trim();
+            const title = document.getElementById('reelTitleInput').value.trim();
+            const tip = document.getElementById('reelTipInput').value.trim();
+            const link = document.getElementById('reelLinkInput').value.trim();
+            if (!mainText || !title || !tip) return;
+
+            const palettes = [
+                'from-indigo-900 via-purple-800 to-pink-950',
+                'from-emerald-900 via-teal-800 to-cyan-950',
+                'from-amber-900 via-orange-800 to-rose-950',
+                'from-blue-900 via-sky-800 to-indigo-950'
+            ];
+            const newReel = {
+                id: 'r_' + Date.now(),
+                subject,
+                creatorName: visitorProfile.name,
+                creatorAvatar: visitorProfile.avatar,
+                bg: palettes[studyReels.length % palettes.length],
+                title,
+                mainText,
+                tip,
+                link,
+                likes: 1,
+                liked: true,
+                saved: false
+            };
+            studyReels.unshift(newReel);
+            document.getElementById('addReelForm').reset();
+            closeAddReelModal();
+            renderReels();
+            if (typeof window.syncPublicReels === 'function') window.syncPublicReels(newReel);
+            showToast('Study Reel public feed mein add ho gayi! 🎬');
+        });
+
+        function renderReels() {
+            const container = document.getElementById('reelsContainer');
+            container.innerHTML = studyReels.map((r, idx) => `
+                <div class="reel-card w-full relative bg-gradient-to-br ${r.bg} text-white flex flex-col justify-between p-6 overflow-hidden">
+                    <div class="flex items-center justify-between z-10 pr-24">
+                        <span class="px-3 py-1 bg-white/15 backdrop-blur rounded-full text-[11px] font-bold">
+                            <i class="fa-solid fa-graduation-cap mr-1"></i> ${r.subject} Reel • ${idx + 1}/${studyReels.length}
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col items-center text-center z-10 animate-float">
+                        <div class="bg-black/35 backdrop-blur-md border border-white/25 px-6 py-5 rounded-3xl shadow-2xl mb-4">
+                            <p class="text-3xl font-black font-mono tracking-wide">${r.mainText}</p>
+                        </div>
+                        <h3 class="text-xl font-extrabold mb-2">${r.title}</h3>
+                        <p class="text-xs text-white/90 max-w-[260px] leading-relaxed">${r.tip}</p>
+                        ${r.link ? `<a href="${r.link}" target="_blank" rel="noopener noreferrer" class="mt-3 px-4 py-1.5 rounded-full bg-white text-black text-[11px] font-extrabold shadow hover:bg-gray-100 transition"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Open Study Link</a>` : ''}
+                    </div>
+
+                    <div class="flex items-end justify-between z-10">
+                        <div class="flex items-center gap-2.5">
+                            <img src="619.jpg" alt="ADITYA G." onerror="this.onerror=null; this.src=DEFAULT_AVATAR;" class="user-logo-img w-9 h-9 rounded-full object-cover object-top border-2 border-white">
+                            <div>
+                                <p class="text-xs font-bold">${r.creatorAvatar || '🎓'} ${r.creatorName || 'ADITYA G.'} <span class="ml-1 px-1.5 py-0.5 border border-white/60 rounded text-[9px]">Follow</span></p>
+                                <p class="text-[10px] opacity-80">🎵 Focus Beats • Study Audio</p>
+                            </div>
+                        </div>
+// ... existing code ...
+        function setItemDepth(id, depth) {
+            qaDepthState[id] = depth;
+            renderQA();
+        }
+
+        async function generateLiveAIAnswer(questionId) {
+            const item = qaData.find(q => q.id === questionId);
+            if (!item || liveGeneratingIds[questionId]) return;
+            liveGeneratingIds[questionId] = true;
+            renderQA();
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+                const prompt = `Explain the following study question in simple Hinglish (easy Indian student Hindi-English mix) for the subject "${item.subject}": "${item.question}". Provide three clear levels as JSON with keys "short" (1-2 crisp lines), "medium" (4-5 lines with an example), and "deep" (detailed structured explanation with steps/key points).`;
+
+                let response;
+                let delay = 1000;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: {
+                                responseMimeType: "application/json",
+                                responseSchema: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        short: { type: "STRING" },
+                                        medium: { type: "STRING" },
+                                        deep: { type: "STRING" }
+                                    },
+                                    required: ["short", "medium", "deep"],
+                                    propertyOrdering: ["short", "medium", "deep"]
+                                }
+                            }
+                        })
+                    });
+                    if (response.ok) break;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+
+                if (response && response.ok) {
+                    const data = await response.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (rawText) {
+                        const parsed = JSON.parse(rawText);
+                        if (parsed.short) item.short = parsed.short;
+                        if (parsed.medium) item.medium = parsed.medium;
+                        if (parsed.deep) item.deep = parsed.deep;
+                        item.aiGenerated = true;
+                        saveStorage('aditya_qa_v2', qaData);
+                        if (typeof window.syncPublicQA === 'function') window.syncPublicQA(item);
+                        showToast('Live AI Answer ready! 🤖✨');
+                    }
+                } else {
+                    showToast('Using instant study guide answer');
+                }
+            } catch (err) {
+                showToast('Using instant study guide answer');
+            } finally {
+                delete liveGeneratingIds[questionId];
+                renderQA();
+            }
+        }
+
+        function renderQA() {
+            const query = (document.getElementById('qaSearchInput').value || '').toLowerCase();
+            const filtered = qaData.filter(item => {
+                const matchSub = selectedSubject === 'All' || item.subject === selectedSubject;
+                const matchText = item.question.toLowerCase().includes(query) || item.subject.toLowerCase().includes(query) || item.medium.toLowerCase().includes(query);
+                return matchSub && matchText;
+            });
+
+            const container = document.getElementById('qaListContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-xs text-center text-gray-400 py-8">Koi sawaal nahi mila. Upar se naya sawaal poochhein!</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const depth = qaDepthState[item.id] || 'medium';
+                const isGen = !!liveGeneratingIds[item.id];
+                const btnCls = d => depth === d
+                    ? 'bg-white dark:bg-black text-pink-500 shadow font-bold'
+                    : 'text-gray-500 dark:text-zinc-400 font-medium';
+                return `
+                    <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl p-4 space-y-3 shadow-sm">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="text-sm font-bold leading-snug">${item.question}</h3>
+                                ${item.askedBy ? `<p class="text-[10px] text-gray-400 mt-0.5">Asked by ${item.askedBy}</p>` : ''}
+                            </div>
+                            <span class="px-2 py-0.5 bg-indigo-500/15 text-indigo-500 rounded-full text-[10px] font-bold shrink-0">${item.subject}</span>
+                        </div>
+                        <div class="flex gap-1 bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl">
+                            <button onclick="setItemDepth('${item.id}','short')" class="flex-1 py-1 rounded-lg text-[11px] transition ${btnCls('short')}">Short</button>
+                            <button onclick="setItemDepth('${item.id}','medium')" class="flex-1 py-1 rounded-lg text-[11px] transition ${btnCls('medium')}">Medium</button>
+                            <button onclick="setItemDepth('${item.id}','deep')" class="flex-1 py-1 rounded-lg text-[11px] transition ${btnCls('deep')}">Gehrai Se</button>
+                        </div>
+                        <p class="text-xs text-gray-700 dark:text-zinc-300 leading-relaxed">${isGen ? '<i class="fa-solid fa-wand-magic-sparkles fa-spin text-pink-500 mr-1"></i> Generating live explanation...' : item[depth]}</p>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-[10px] text-gray-400">${item.aiGenerated ? '✨ Live AI Answered' : '📚 Study Guide'}</span>
+                            <button onclick="generateLiveAIAnswer('${item.id}')" ${isGen ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-pink-500/10 hover:bg-pink-500/20 text-pink-500 text-[10px] font-bold transition">
+                                <i class="fa-solid fa-sparkles mr-1"></i> ${isGen ? 'Thinking...' : 'Live AI Explain'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('qaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const qInput = document.getElementById('qaInput');
+            const subInput = document.getElementById('qaSubject');
+            const q = qInput.value.trim();
+            if (!q) return;
+
+            const newItem = {
+                id: 'uq_' + Date.now(),
+                subject: subInput.value,
+                question: q,
+                askedBy: `${visitorProfile.avatar} ${visitorProfile.name}`,
+                userAsked: true,
+                short: `"${q}" ka seedha jawab: iske main rule aur formula ko 1-2 line mein samjhein.`,
+                medium: `"${q}" (${subInput.value}) ek zaroori topic hai. Iski definition ke saath ek simple example yaad rakhne se exam mein poore marks milte hain.`,
+                deep: `"${q}" ko gehrai se samajhne ke 3 steps: 1) Basic Definition & Concept samjhein. 2) Formula/Law note karein aur 3 examples solve karein. 3) Revision ke liye apna short note ADITYA G. app par save rakhein.`
+            };
+
+            qaData.unshift(newItem);
+            saveStorage('aditya_qa_v2', qaData);
+            if (typeof window.syncPublicQA === 'function') window.syncPublicQA(newItem);
+            qInput.value = '';
+            selectedSubject = 'All';
+            renderQAPills();
+            renderQA();
+            generateLiveAIAnswer(newItem.id);
+            showToast('Question posted & live answer generating! ✨');
+        });
+
+        // ================= CHAT (PUBLIC LOUNGE + DIRECT DM) =================
+        function setChatMode(mode) {
+            activeChatMode = mode;
+            const loungeBtn = document.getElementById('chatMode-lounge');
+            const directBtn = document.getElementById('chatMode-direct');
+            const loungeView = document.getElementById('publicLoungeView');
+            const threadsView = document.getElementById('chatThreadsView');
+
+            if (mode === 'lounge') {
+                loungeBtn.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition flex items-center justify-center gap-1.5';
+                directBtn.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-gray-100 dark:bg-zinc-900 text-gray-600 dark:text-zinc-300 transition flex items-center justify-center gap-1.5';
+                loungeView.classList.remove('hidden');
+                loungeView.classList.add('flex');
+                threadsView.classList.add('hidden');
+                document.getElementById('activeChatView').classList.add('hidden');
+                document.getElementById('activeChatView').classList.remove('flex');
+                renderLoungeMessages();
+            } else {
+                directBtn.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow transition flex items-center justify-center gap-1.5';
+                loungeBtn.className = 'flex-1 py-2 rounded-xl text-xs font-bold bg-gray-100 dark:bg-zinc-900 text-gray-600 dark:text-zinc-300 transition flex items-center justify-center gap-1.5';
+                loungeView.classList.add('hidden');
+                loungeView.classList.remove('flex');
+                if (!activeThreadId) {
+                    threadsView.classList.remove('hidden');
+                    renderThreads();
+                }
+            }
+        }
+
+        function renderLoungeMessages() {
+            const box = document.getElementById('loungeMessagesContainer');
+            if (!box) return;
+            box.innerHTML = loungeMessages.map(m => {
+                const isMe = m.senderName === visitorProfile.name;
+                return `
+                    <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                        <div class="max-w-[82%] px-3.5 py-2 rounded-2xl text-xs leading-relaxed ${
+                            isMe
+                                ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-br-sm'
+                                : 'bg-gray-100 dark:bg-zinc-900 text-gray-900 dark:text-white rounded-bl-sm'
+                        }">
+                            <p class="text-[10px] font-extrabold mb-0.5 ${isMe ? 'text-pink-100' : 'text-pink-500'}">${m.avatar || '🎓'} ${m.senderName}</p>
+                            <p>${m.text}</p>
+                            <p class="text-[9px] mt-1 ${isMe ? 'text-pink-100/80' : 'text-gray-400'} text-right">${m.time}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        document.getElementById('loungeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const input = document.getElementById('loungeInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const msg = {
+                id: 'lm_' + Date.now(),
+                senderName: visitorProfile.name,
+                avatar: visitorProfile.avatar,
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            loungeMessages.push(msg);
+            saveStorage('aditya_lounge_v1', loungeMessages);
+            if (typeof window.syncPublicLoungeMsg === 'function') window.syncPublicLoungeMsg(msg);
+            input.value = '';
+            renderLoungeMessages();
+        });
+
+        function renderThreads() {
+// ... existing code ...
+        // ================= INITIALIZE =================
+        window.onload = function() {
+            renderVisitorIdentity();
+            renderStories();
+            renderFeed();
+            renderReels();
+            renderQAPills();
+            renderQA();
+            renderLoungeMessages();
+            renderThreads();
+            renderProfile();
+        };
+    </script>
+
+    <!-- Shared Real-Time Public Storage (Firestore with Graceful Fallback) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const pill = document.getElementById('syncStatusPill');
+        function setSyncBadge(online, label) {
+            if (!pill) return;
+            pill.className = online
+                ? 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-500 flex items-center gap-1'
+                : 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/15 text-amber-500 flex items-center gap-1';
+            pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${online ? 'bg-emerald-500' : 'bg-amber-500'}"></span> ${label}`;
+        }
+
+        try {
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'aditya-g-public-app';
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (!auth.currentUser) {
+                    setSyncBadge(false, 'Local');
+                } else {
+                    setSyncBadge(true, 'Public Live');
+
+                    const loungeCol = collection(db, 'artifacts', appId, 'public', 'data', 'lounge_messages');
+                    const qaCol = collection(db, 'artifacts', appId, 'public', 'data', 'public_qa');
+                    const reelsCol = collection(db, 'artifacts', appId, 'public', 'data', 'public_reels');
+
+                    window.syncPublicLoungeMsg = async (msg) => {
+                        if (!auth.currentUser) return;
+                        try { await setDoc(doc(loungeCol, msg.id), msg); } catch (err) {}
+                    };
+
+                    window.syncPublicQA = async (item) => {
+                        if (!auth.currentUser) return;
+                        try { await setDoc(doc(qaCol, item.id), item); } catch (err) {}
+                    };
+
+                    window.syncPublicReels = async (reel) => {
+                        if (!auth.currentUser) return;
+                        try { await setDoc(doc(reelsCol, reel.id), reel); } catch (err) {}
+                    };
+
+                    onSnapshot(loungeCol, (snap) => {
+                        const remote = [];
+                        snap.forEach(d => remote.push(d.data()));
+                        if (remote.length > 0) {
+                            remote.sort((a, b) => (a.id || '').localeCompare(b.id || ''));
+                            const mergedMap = new Map();
+                            defaultLoungeMessages.forEach(m => mergedMap.set(m.id, m));
+                            remote.forEach(m => mergedMap.set(m.id, m));
+                            loungeMessages = Array.from(mergedMap.values());
+                            renderLoungeMessages();
+                        }
+                    }, () => setSyncBadge(false, 'Local'));
+
+                    onSnapshot(qaCol, (snap) => {
+                        const remote = [];
+                        snap.forEach(d => remote.push(d.data()));
+                        if (remote.length > 0) {
+                            const map = new Map();
+                            qaData.forEach(q => map.set(q.id, q));
+                            remote.forEach(q => map.set(q.id, q));
+                            qaData = Array.from(map.values());
+                            renderQA();
+                        }
+                    }, () => {});
+
+                    onSnapshot(reelsCol, (snap) => {
+                        const remote = [];
+                        snap.forEach(d => remote.push(d.data()));
+                        if (remote.length > 0) {
+                            const map = new Map();
+                            studyReels.forEach(r => map.set(r.id, r));
+                            remote.forEach(r => map.set(r.id, r));
+                            studyReels = Array.from(map.values());
+                            renderReels();
+                        }
+                    }, () => {});
+                }
+            } else {
+                setSyncBadge(false, 'Public Ready');
+            }
+        } catch (err) {
+            setSyncBadge(false, 'Public Ready');
+        }
+    </script>
+</body>
+</html>
